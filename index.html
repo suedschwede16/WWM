@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153f3d">
+<title>Die Quiz-Million · Generationen-Spezial</title>
+<style>
+:root{color-scheme:light;--green:#153f3d;--green2:#215954;--cream:#f7f3e8;--gold:#ffcf74;--ink:#172e2d;--line:#c6d4cd;--white:#fffdf7;--good:#176339;--bad:#9b323b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:1.45}button,input,select{font:inherit}button{cursor:pointer;min-height:54px;border-radius:12px;border:2px solid var(--green);padding:11px 17px;font-weight:700;background:white;color:var(--green);touch-action:manipulation}button:hover:not(:disabled){filter:brightness(.95)}button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #c17a21;outline-offset:3px}button:disabled{opacity:.55;cursor:default}input,select{width:100%;margin-top:7px;padding:12px;border:2px solid #829590;border-radius:9px;background:white;color:var(--ink)}label{display:block;font-weight:bold;margin:16px 0}.header{background:var(--green);color:white;padding:22px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.6px}.brand small{display:block;font-weight:400;font-size:15px;margin-top:5px;letter-spacing:.7px;color:#d4e5de}.headbutton{border-color:#b9d1c6;background:transparent;color:white;font-size:16px;min-height:44px}.wrap{max-width:1180px;margin:0 auto;padding:24px 18px 34px}.panel{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);box-shadow:0 6px 21px #173a2910}.setup{max-width:700px;margin:14px auto}.setup h1{font-size:clamp(29px,4vw,42px);line-height:1.16;margin:0 0 12px}.setup p{margin:0 0 22px}.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}.primary{background:var(--green);color:white;border-color:var(--green)}.gold{background:var(--gold);color:var(--ink);border-color:#bb892c}.wide{width:100%}.muted{color:#526b63;font-size:16px}.game{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:start}.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:18px;font-weight:bold}.amount{font-size:clamp(37px,6vw,62px);font-weight:800;letter-spacing:-1.6px;line-height:1.1;margin:7px 0 18px}.question{font-size:clamp(25px,3.8vw,40px);line-height:1.23;margin:0 0 24px;min-height:1.5em}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}.answer{display:flex;align-items:center;gap:13px;text-align:left;font-size:clamp(20px,2.1vw,25px);min-height:82px;line-height:1.25;background:white;overflow-wrap:anywhere;word-break:normal}.letter{border-radius:50%;background:#e3ece5;color:var(--green);min-width:37px;height:37px;display:grid;place-items:center;flex:none;font-size:20px}.answer.selected{background:#ffdf9a;border-color:#956714}.answer.correct{background:var(--good);color:white;border-color:var(--good);opacity:1}.answer.wrong{background:var(--bad);color:white;border-color:var(--bad);opacity:1}.answer.correct .letter,.answer.wrong .letter{background:white;color:var(--ink)}.answer.removed{visibility:hidden}.feedback{border-radius:12px;padding:13px 15px;margin:12px 0;background:#e8f0ea;font-weight:bold}.feedback.bad{background:#fce7e7;color:#7e2530}.hint{background:#fff0d0;border:1px solid #c99d4e;border-radius:12px;padding:13px 15px;margin:12px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.actions button{flex:1 1 125px;font-size:17px}.smalltitle{font-size:17px;font-weight:bold;margin-top:23px;margin-bottom:0}.side{padding:18px}.side h2{font-size:20px;margin:0 0 14px}.ladder{list-style:none;padding:0;margin:0}.ladder li{display:flex;justify-content:space-between;gap:5px;padding:5px 8px;font-size:16px;border-radius:6px;line-height:1.35}.ladder li strong{font-variant-numeric:tabular-nums}.ladder li.current{background:var(--green);color:white;font-weight:bold}.ladder li.safe:not(.current){background:#fbeac7;font-weight:bold}.score{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;font-size:17px;overflow-wrap:anywhere}.score strong{display:block;font-size:23px}.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}.textbutton{font-size:16px;border:0;background:transparent;text-decoration:underline;padding:4px 8px;min-height:40px}.end{text-align:center;max-width:730px;margin:14px auto}.end h1{font-size:clamp(32px,5vw,48px);margin:0 0 14px}.result-card{background:#eaf1ea;border-radius:13px;padding:17px;margin:15px 0}.result-card h2{font-size:24px;margin:0}.result-card .amount{margin:6px 0}.notice{font-size:16px;margin-top:14px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:850px){.game{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:15px}.side h2{grid-column:1/-1;margin:0}.ladder{display:grid;grid-template-columns:1fr 1fr;gap:4px}.score{border-top:0;margin:0;padding:0}.score+ .score{margin-top:12px}.side .ladder{grid-column:1/-1}.side .scores{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}}@media(max-width:520px){.header{padding:16px}.wrap{padding:14px 10px}.split,.answers{grid-template-columns:1fr}.answer{min-height:65px}.answer.removed{display:none}.side{display:block}.ladder{margin:8px 0}.side .scores{display:block}.score{border-top:1px solid var(--line);padding-top:10px}.game-top{font-size:16px}.headbutton{padding:8px}.question{margin-bottom:17px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}} 
+</style>
+</head>
+<body>
+<header class="header"><div class="brand">Die Quiz-Million<small>GENERATIONEN-SPEZIAL</small></div><button id="sound" class="headbutton" type="button" aria-pressed="false">Ton: aus</button></header>
+<main id="app" class="wrap"></main>
+<noscript>Bitte aktiviere JavaScript in deinem Browser, um das Quiz zu spielen.</noscript>
+<script>
+'use strict';
+const bank=[
+[
+["Welches Tier wird auch Meister Lampe genannt?","Hase","Fuchs","Igel","Dachs"],
+["Was soll man sprichwörtlich nicht vor dem Abend loben?","Den Tag","Den Morgen","Das Wetter","Die Arbeit"],
+["Welches Instrument hat schwarze und weiße Tasten?","Klavier","Geige","Trompete","Klarinette"]
+],[
+["Wer sang den Schlager „Marmor, Stein und Eisen bricht“?","Drafi Deutscher","Peter Alexander","Roy Black","Freddy Quinn"],
+["Welches Land hat die Hauptstadt Wien?","Österreich","Schweiz","Ungarn","Belgien"],
+["Welche Blume gilt als Symbol der Liebe und hat häufig Stacheln?","Rose","Tulpe","Narzisse","Lilie"]
+],[
+["Welcher deutsche Fußballspieler wurde „Der Kaiser“ genannt?","Franz Beckenbauer","Uwe Seeler","Gerd Müller","Fritz Walter"],
+["Welche Farbe hat die mittlere Leuchte einer üblichen Verkehrsampel?","Gelb","Rot","Grün","Blau"],
+["Welcher Fluss fließt durch Köln?","Rhein","Elbe","Donau","Weser"]
+],[
+["Wer spielte die Kaiserin in den bekannten Sissi-Filmen der 1950er-Jahre?","Romy Schneider","Hildegard Knef","Heidi Brühl","Liselotte Pulver"],
+["Wofür steht die Abkürzung D-Mark?","Deutsche Mark","Düsseldorfer Mark","Doppelte Mark","Dezimalmark"],
+["Welches Land ist besonders für seine Windmühlen und Tulpen bekannt?","Niederlande","Portugal","Norwegen","Griechenland"]
+],[
+["In welchem Jahr fiel die Berliner Mauer?","1989","1979","1990","1969"],
+["Wer sang „Ich war noch niemals in New York“?","Udo Jürgens","Peter Maffay","Heino","Roland Kaiser"],
+["Wie viele Bundesländer hat Deutschland heute?","16","12","14","18"]
+],[
+["Wer moderierte die Fernsehsendung „Was bin ich?“ über viele Jahre?","Robert Lembke","Hans Rosenthal","Peter Frankenfeld","Rudi Carrell"],
+["Welches Land gewann die Fußball-Weltmeisterschaft 1954?","Bundesrepublik Deutschland","Ungarn","Brasilien","Schweiz"],
+["Welcher deutsche Bundeskanzler erhielt 1971 den Friedensnobelpreis?","Willy Brandt","Konrad Adenauer","Helmut Schmidt","Ludwig Erhard"]
+],[
+["Wer verkörperte Winnetou in den Karl-May-Filmen der 1960er-Jahre?","Pierre Brice","Lex Barker","Götz George","Heinz Rühmann"],
+["Welcher Sänger war als „King of Rock ’n’ Roll“ bekannt?","Elvis Presley","Frank Sinatra","Chuck Berry","Dean Martin"],
+["Wer schrieb „Das doppelte Lottchen“?","Erich Kästner","Michael Ende","Astrid Lindgren","Karl May"]
+],[
+["Welche Stadt war vor der Wiedervereinigung Regierungssitz der Bundesrepublik?","Bonn","Frankfurt","Hamburg","Düsseldorf"],
+["Welcher Komponist schrieb „Eine kleine Nachtmusik“?","Wolfgang Amadeus Mozart","Ludwig van Beethoven","Johann Sebastian Bach","Franz Schubert"],
+["Welches Land schenkte den USA die Freiheitsstatue?","Frankreich","Großbritannien","Italien","Spanien"]
+],[
+["Wer war der erste Bundespräsident der Bundesrepublik Deutschland?","Theodor Heuss","Heinrich Lübke","Konrad Adenauer","Gustav Heinemann"],
+["Welcher Schauspieler spielte die Hauptrolle in „Die Feuerzangenbowle“ von 1944?","Heinz Rühmann","Hans Albers","Heinz Erhardt","C. W. Ceram"],
+["Welches Meer liegt zwischen Italien und der Balkanhalbinsel?","Adriatisches Meer","Schwarzes Meer","Rotes Meer","Nordsee"]
+],[
+["Welches Land gewann 1956 den ersten Eurovision Song Contest?","Schweiz","Frankreich","Deutschland","Italien"],
+["Wie hieß die erste Frau im Weltall?","Walentina Tereschkowa","Sally Ride","Swetlana Sawizkaja","Mae Jemison"],
+["Wer komponierte die Operette „Die Fledermaus“?","Johann Strauss (Sohn)","Franz Lehár","Jacques Offenbach","Robert Stolz"]
+],[
+["Wer war 1963 der Nachfolger Konrad Adenauers als Bundeskanzler?","Ludwig Erhard","Kurt Georg Kiesinger","Willy Brandt","Walter Scheel"],
+["Wer schrieb „Der alte Mann und das Meer“?","Ernest Hemingway","John Steinbeck","Mark Twain","Jack London"],
+["Welche Stadt hieß früher Königsberg?","Kaliningrad","Danzig","Riga","Tallinn"]
+],[
+["In welchem Jahr begann das reguläre Farbfernsehen in der Bundesrepublik Deutschland?","1967","1963","1970","1974"],
+["Welcher Künstler malte „Die Nachtwache“?","Rembrandt","Rubens","Vermeer","Dürer"],
+["Wer war während der Kubakrise 1962 sowjetischer Regierungschef?","Nikita Chruschtschow","Leonid Breschnew","Josef Stalin","Michail Gorbatschow"]
+],[
+["Welches chemische Element trägt das Symbol Sn?","Zinn","Zink","Silber","Natrium"],
+["Wer schrieb den Roman „Buddenbrooks“?","Thomas Mann","Heinrich Mann","Hermann Hesse","Theodor Fontane"],
+["Welches heutige Land wurde früher Ceylon genannt?","Sri Lanka","Myanmar","Thailand","Malaysia"]
+],[
+["Welcher deutsche Physiker erhielt 1901 den ersten Nobelpreis für Physik?","Wilhelm Conrad Röntgen","Max Planck","Albert Einstein","Werner Heisenberg"],
+["In welcher Stadt wurde 1815 die Deutsche Bundesakte unterzeichnet?","Wien","Berlin","Frankfurt","Paris"],
+["Wer komponierte die Sinfonie „Aus der Neuen Welt“?","Antonín Dvořák","Bedřich Smetana","Edvard Grieg","Jean Sibelius"]
+],[
+["Welcher deutsche Schriftsteller erhielt 1912 den Literaturnobelpreis?","Gerhart Hauptmann","Thomas Mann","Hermann Hesse","Heinrich Böll"],
+["In welcher heutigen Hauptstadt befinden sich die Ruinen der römischen Stadt Aquincum?","Budapest","Wien","Bratislava","Prag"],
+["Wer veröffentlichte 1543 das Werk „De revolutionibus orbium coelestium“?","Nikolaus Kopernikus","Galileo Galilei","Johannes Kepler","Tycho Brahe"]
+]];
+const prizes=[50,100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,1000000];
+const letters='ABCD', app=document.getElementById('app'), soundButton=document.getElementById('sound');
+const fmt=x=>x.toLocaleString('de-DE')+' €';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function createQuestion(row){const answers=shuffle(row.slice(1));return{text:row[0],answers,correct:answers.indexOf(row[1])}}
+function createPlayer(name,rows){return{name,questions:rows.map(createQuestion),level:0,money:0,done:false,jokers:[true,true,true]}}
+let players=[],turn=0,phase='setup',selected=-1,hidden=[],hints=[],correct=false,sound=false,settings={first:'',second:'',mode:'joint'},history=new Set(),audioContext;
+function player(){return players[turn]}
+function question(){return player().questions[player().level]}
+function resetQuestion(){selected=-1;hidden=[];hints=[];correct=false}
+function signal(ok){if(!sound)return;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audioContext=audioContext||new Audio();audioContext.resume().catch(()=>{});const osc=audioContext.createOscillator(),gain=audioContext.createGain(),t=audioContext.currentTime;osc.type='sine';osc.frequency.value=ok?660:220;gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.055,t+.025);gain.gain.exponentialRampToValueAtTime(.0001,t+.35);osc.connect(gain);gain.connect(audioContext.destination);osc.start(t);osc.stop(t+.36)}catch(_){}}
+soundButton.addEventListener('click',()=>{sound=!sound;soundButton.textContent='Ton: '+(sound?'an':'aus');soundButton.setAttribute('aria-pressed',String(sound));if(sound)signal(true)});
+function start(){settings={first:document.getElementById('first').value.trim(),second:document.getElementById('second').value.trim(),mode:document.getElementById('mode').value};const names=[settings.first||'Person 1',settings.second||'Person 2'];const decks=bank.map(group=>{const fresh=shuffle(group.filter(x=>!history.has(x[0]))),used=shuffle(group.filter(x=>history.has(x[0])));return [...fresh,...used]});players=settings.mode==='joint'?[createPlayer(names.join(' & '),decks.map(g=>g[0]))]:[createPlayer(names[0],decks.map(g=>g[0])),createPlayer(names[1],decks.map(g=>g[1]))];players.forEach(p=>p.questions.forEach(q=>history.add(q.text)));if(history.size===bank.flat().length)history.clear();turn=0;phase='question';resetQuestion();render();focusQuestion()}
+function focusQuestion(){const h=document.getElementById('question');if(h)h.focus({preventScroll:true})}
+function selectAnswer(i){if(phase!=='question'||hidden.includes(i))return;selected=i;render();const b=app.querySelector('[data-answer="'+i+'"]');if(b)b.focus({preventScroll:true})}
+function lockAnswer(){if(phase!=='question'||selected<0)return;const p=player();correct=selected===question().correct;if(correct){p.money=prizes[p.level]}else{p.money=p.level>=10?16000:p.level>=5?500:0;p.done=true}phase='result';signal(correct);render();document.getElementById('next').focus({preventScroll:true})}
+function next(){if(phase!=='result')return;if(correct){const p=player();p.level++;if(p.level===prizes.length)p.done=true}advance()}
+function advance(){if(players.every(p=>p.done)){phase='end';render();document.getElementById('again').focus();return}if(players.length>1){do{turn=(turn+1)%players.length}while(player().done)}phase='question';resetQuestion();render();focusQuestion()}
+function useJoker(i){if(phase!=='question'||!player().jokers[i])return;const p=player(),q=question();p.jokers[i]=false;const wrong=shuffle([0,1,2,3].filter(n=>n!==q.correct));if(i===0){hidden=wrong.slice(0,2);if(hidden.includes(selected))selected=-1;hints.push('50:50 – Zwei falsche Antworten wurden entfernt.')}if(i===1){const eligible=wrong.filter(x=>!hidden.includes(x)),votes=[0,0,0,0];votes[q.correct]=Math.max(46,83-p.level*2);let rest=100-votes[q.correct];eligible.forEach((v,j)=>{votes[v]=j===eligible.length-1?rest:Math.floor(rest/(eligible.length-j));rest-=votes[v]});hints.push('Simuliertes Publikum: '+votes.map((v,j)=>letters[j]+': '+v+' %').join(' · '))}if(i===2){hints.push('Virtueller Rat: Ich würde '+letters[q.correct]+' – '+q.answers[q.correct]+' wählen.')}render();document.getElementById('hints').focus({preventScroll:true})}
+function withdraw(){if(phase!=='question')return;if(!window.confirm('Mit '+fmt(player().money)+' aussteigen?'))return;player().done=true;advance()}
+function reset(){if(phase!=='end'&&!window.confirm('Das aktuelle Spiel wirklich beenden und neu beginnen?'))return;phase='setup';render()}
+function render(){
+if(phase==='setup'){app.innerHTML='<section class="panel setup"><h1>Gemeinsam auf dem Weg zur Million</h1><p>15 Fragen, vier Antworten und drei Joker. Nehmt euch so viel Zeit, wie ihr möchtet.</p><form id="setup"><div class="split"><label>Erste Person<input id="first" autocomplete="off" maxlength="35" placeholder="Name" value="'+esc(settings.first)+'"></label><label>Zweite Person<input id="second" autocomplete="off" maxlength="35" placeholder="Name" value="'+esc(settings.second)+'"></label></div><label>Spielmodus<select id="mode"><option value="joint" '+(settings.mode==='joint'?'selected':'')+'>Gemeinsam spielen</option><option value="versus" '+(settings.mode==='versus'?'selected':'')+'>Gegeneinander – abwechselnd</option></select></label><button class="primary wide" type="submit">Spiel starten</button></form><p class="notice muted">Kein Zeitlimit · Virtuelles Preisgeld · Große Schrift<br>Sicherheitsstufen bei 500 € und 16.000 €</p></section>';document.getElementById('setup').addEventListener('submit',e=>{e.preventDefault();start()});return}
+if(phase==='end'){const sorted=[...players].sort((a,b)=>b.money-a.money);const headline=sorted.length===1?'Herzlichen Glückwunsch!':sorted[0].money===sorted[1].money?'Unentschieden!':esc(sorted[0].name)+' gewinnt!';app.innerHTML='<section class="panel end"><h1>'+headline+'</h1><p>So viel habt ihr erspielt:</p>'+sorted.map(p=>'<div class="result-card"><h2>'+esc(p.name)+'</h2><div class="amount">'+fmt(p.money)+'</div></div>').join('')+'<button class="primary wide" id="again">Neue Spielrunde</button><p class="notice muted">Alle Gewinne sind virtuell.</p></section>';document.getElementById('again').onclick=reset;return}
+const p=player(),q=question(),isResult=phase==='result';
+app.innerHTML='<div class="game"><section class="panel"><div class="game-top"><span>'+esc(p.name)+'</span><span>Frage '+(p.level+1)+' von '+prizes.length+'</span></div><div class="muted">Diese Frage ist wert</div><div class="amount">'+fmt(prizes[p.level])+'</div><h1 class="question" id="question" tabindex="-1">'+esc(q.text)+'</h1><div class="answers" role="group" aria-label="Antwortmöglichkeiten">'+q.answers.map((a,i)=>'<button type="button" data-answer="'+i+'" class="answer '+(hidden.includes(i)?'removed ': '')+(isResult&&i===q.correct?'correct':isResult&&i===selected?'wrong':i===selected?'selected':'')+'" '+(hidden.includes(i)||isResult?'disabled':'')+' aria-pressed="'+(selected===i)+'"><span class="letter">'+letters[i]+'</span><span>'+esc(a)+'</span></button>').join('')+'</div>'+(hints.length?'<div class="hint" id="hints" tabindex="-1" aria-live="polite">'+hints.map(h=>'<div>'+esc(h)+'</div>').join('')+'</div>':'')+(isResult?'<div class="feedback '+(correct?'':'bad')+'" role="status">'+(correct?'Richtig! Herzlichen Glückwunsch.':'Leider falsch. Richtig ist: '+esc(q.answers[q.correct])+'.')+'</div><button id="next" class="primary wide">'+(players.every(x=>x.done||(x===p&&correct&&p.level===14))?'Zum Ergebnis':'Weiter')+'</button>':'<button id="lock" class="primary wide" '+(selected<0?'disabled':'')+'>Antwort bestätigen</button>')+'<div class="smalltitle">Eure Joker</div><div class="actions">'+['50:50','Publikumsrat','Virtueller Rat'].map((name,i)=>'<button data-joker="'+i+'" '+(!p.jokers[i]||isResult?'disabled':'')+'>'+name+(!p.jokers[i]?' ✓':'')+'</button>').join('')+'</div><div class="foot"><button id="withdraw" class="textbutton" '+(isResult?'disabled':'')+'>Mit Gewinn aussteigen</button><button id="reset" class="textbutton">Neu starten</button></div></section><aside class="panel side"><h2>Gewinnstufen</h2><ol class="ladder" reversed>'+prizes.map((v,i)=>({v,i})).reverse().map(({v,i})=>'<li class="'+(i===p.level?'current ':'')+(i===4||i===9?'safe':'')+'" '+(i===p.level?'aria-current="step"':'')+'><span>'+(i+1)+(i===4||i===9?' · S':'')+'</span><strong>'+fmt(v)+'</strong></li>').join('')+'</ol><div class="muted" style="margin-top:9px">S = Sicherheitsstufe</div><div class="scores">'+players.map(x=>'<div class="score">'+esc(x.name)+(x.done?' · beendet':'')+'<strong>'+fmt(x.money)+'</strong></div>').join('')+'</div></aside></div>';
+app.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>selectAnswer(Number(b.dataset.answer)));app.querySelectorAll('[data-joker]').forEach(b=>b.onclick=()=>useJoker(Number(b.dataset.joker)));const lock=document.getElementById('lock'), nxt=document.getElementById('next');if(lock)lock.onclick=lockAnswer;if(nxt)nxt.onclick=next;document.getElementById('withdraw').onclick=withdraw;document.getElementById('reset').onclick=reset;
+}
+render();
+</script>
+</body>
+</html>
